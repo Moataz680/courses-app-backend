@@ -1,12 +1,5 @@
 [
   {
-    "id": "jU3Ps5",
-    "name": "node js and express",
-    "price": 600,
-    "description": "a node js course for beginers",
-    "category": "back end"
-  },
-  {
     "id": "q-3oNl",
     "name": "react js",
     "price": 900,
@@ -40,5 +33,12 @@
     "price": 700,
     "description": "a html css course for beginers",
     "category": "web pages"
+  },
+  {
+    "id": "4v7s2K",
+    "name": "node js and express",
+    "price": 900,
+    "description": "a node js course for beginers",
+    "category": "back end"
   }
 ]
