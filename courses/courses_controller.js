@@ -47,7 +47,7 @@ const deletCourse = (req,res)=>{
     const corseId = req.params.id
     const data = searchCourseById(corseId)
     let courses = data.courses
-    courses = courses.filter((c)=>c.id != corseId)
+    courses = courses.filter((c)=>c.id !== corseId)
     addToData(courses)
     res.json({
         massege:"course deleted succesfuly",
@@ -57,8 +57,8 @@ const deletCourse = (req,res)=>{
 
 const editCourse = (req,res)=>{
     let data = searchCourseById(req.params.id)
-    course = data.course
-    courses = data.courses
+    let course = data.course
+    let courses = data.courses
     courseIndex = data.courseIndex
     if(!course){
         return res.status(404).json({massage:'course not found'})
