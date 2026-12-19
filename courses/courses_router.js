@@ -27,6 +27,8 @@ router.delete(
 
 router.patch(
     '/:id',
+    coursesMiddleware.editCourseDataRules,
+    coursesMiddleware.validateDataOfEditedCourse,
     coursesController.editCourse
 )
 
