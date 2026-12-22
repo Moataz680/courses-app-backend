@@ -3,9 +3,6 @@ const Courses_model = require('./courses_model')
 
 const getAllCourses = async (req,res)=>{
     const courses = await Courses_model.find()
-        if(courses.length == 0){
-        return res.status(404).json({message:'no courses found'})
-        }
     res.json(courses)
 }
 
@@ -17,16 +14,16 @@ const getCoursesById = async (req,res)=>{
         }
         res.json(course)
     }catch(e){
-        return res.status(404).json({message:'error: wrong course id'})
+        return res.status(404).json({message:'error:',e,message})
     }
 }
 
 const addCourse = async (req,res)=>{
     const newCourse = new Courses_model(req.body)
     await newCourse.save()
-    res.json({
+    res.status(201).json({
         message:"course added succesfuly",
-        course: await Courses_model.findById(newCourse._id)
+        course: newCourse
     })
 }
 
@@ -34,24 +31,10 @@ const deletCourse = async (req,res)=>{
     try{
         const id = req.params.id
 
-        const course = await Courses_model.findById(id)
+        const course = await Courses_model.findByIdAndDelete(id)
         if (!course) {
             return res.status(404).json({
                 message: "Course not found",
-            });
-        }
-
-        const deletedCourse = await Courses_model.findByIdAndDelete(id)
-        if (!deletedCourse) {
-            return res.status(500).json({
-                message: "Failed to delete course",
-            });
-        }
-
-        const stillExists = await Courses_model.exists({ _id: id });
-        if (stillExists) {
-            return res.status(500).json({
-                message: "Course still exists after deletion attempt",
             });
         }
         return res.status(200).json({
@@ -59,7 +42,7 @@ const deletCourse = async (req,res)=>{
         });
     }catch(e){
         return res.status(400).json({
-            message: e,
+            message: e.message,
         })
     }
 }
@@ -69,16 +52,15 @@ const editCourse = async (req,res)=>{
     try{
         const id = req.params.id
 
-        const course = await Courses_model.findById(id)
+        const course = await Courses_model.findByIdAndUpdate(id,{...req.body},{returnDocument: "after" ,runValidators: true })
         if (!course) {
             return res.status(404).json({
                 message: "Course not found",
             });
         }
-        const updatedCourse = await Courses_model.findByIdAndUpdate(id,{...req.body},{returnDocument: "after" ,runValidators: true })
         return res.json({
                 message: "course updated succesfuly",
-                newCourse: updatedCourse
+                newCourse: course
             })
     }catch(e){
         return res.status(400).json({
@@ -86,8 +68,6 @@ const editCourse = async (req,res)=>{
         })
     }
 }
-
-
 
 module.exports={
     getAllCourses,

@@ -42,7 +42,7 @@ const editCourseDataRules = [
 
 const validateDataOfEditedCourse = (req,res,next)=>{
     if(!req.body || Object.keys(req.body).length == 0){
-        return res.status(400).json({massage:"no updates occured"})
+        return res.status(400).json({message:"no updates occured"})
     }
     const errors = validationResult(req)
     if(!errors.isEmpty()){
