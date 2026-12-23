@@ -3,6 +3,12 @@ const Courses_model = require('./courses_model')
 
 const getAllCourses = async (req,res)=>{
     try{
+    //paigination----------------اخد جزء جزء زي الشانكس كدا شوية------
+    // const page = req.query.page || 1
+    // const limit = req.query.limit || 10
+    // const skip = (page-1)*limit
+    // const courses = await Courses_model.find().limit(limit).skip(skip)
+    //-------------------------------------------------------------------
     const courses = await Courses_model.find()
     return res.json({status:"success",data:{courses}})
     }catch(e){
