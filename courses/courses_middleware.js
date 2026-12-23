@@ -18,7 +18,7 @@ const addCourseDataRules = [
 const validateDataOfNewCourse = (req,res,next)=>{
     const errors = validationResult(req)
     if(!errors.isEmpty()){
-        return res.status(400).json(errors.array())
+        return res.status(400).json({status:"fail",data:errors})
     }
     next()
 }
@@ -42,7 +42,7 @@ const editCourseDataRules = [
 
 const validateDataOfEditedCourse = (req,res,next)=>{
     if(!req.body || Object.keys(req.body).length == 0){
-        return res.status(400).json({message:"no updates occured"})
+        return res.status(400).json({status:"fail",data:errors})
     }
     const errors = validationResult(req)
     if(!errors.isEmpty()){
