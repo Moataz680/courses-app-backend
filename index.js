@@ -3,10 +3,11 @@ require('dotenv').config();
 const cors = require('cors')
 const app = express()
 const mongoose = require('mongoose');
-const courses_model = require('./courses/courses_model')
 const port = 3000
-const coursesRouter = require('./courses/courses_router')
-
+const coursesRouter = require('./courses/courses_router');
+const AppError = require('./utils/App_Error');
+const HTTP_STATUS_TEXT = require('./utils/http_status_text')
+const global_error_handler = require('./utils/global_error_handler')
 //for browser cor errors
 app.use(cors())
 
@@ -19,11 +20,14 @@ mongoose.connect(process.env.MONGO_URL).then(()=>{
 app.use('/api/courses' , coursesRouter)
 
 
-//for all routes errors
+//middleware for all routes errors
 app.use((req,res,next)=>{
-  res.status(404).json({status:"error",message:'not found'})
+  next(new AppError('route not found',404,HTTP_STATUS_TEXT.FAIL))
+
 })
 
+//global error handler
+app.use((err,req,res,next)=>{global_error_handler(err,req,res,next)})
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)

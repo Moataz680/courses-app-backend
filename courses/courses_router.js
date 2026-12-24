@@ -10,7 +10,7 @@ router.get(
 
 router.get(
     '/:id',
-    coursesController.getCoursesById
+    coursesController.getCourseById
 )
 
 router.post(
@@ -22,7 +22,7 @@ router.post(
 
 router.delete(
     '/:id',
-    coursesController.deletCourse
+    coursesController.deleteCourse
 )
 
 router.patch(

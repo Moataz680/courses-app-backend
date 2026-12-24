@@ -1,7 +1,8 @@
+const AppError = require('../utils/App_Error')
 const Courses_model = require('./courses_model')
+const HTTP_STATUS_TEXT = require('../utils/http_status_text')
 
-
-const getAllCourses = async (req,res)=>{
+const getAllCourses = async (req,res,next)=>{
     try{
     //paigination----------------اخد جزء جزء زي الشانكس كدا شوية------
     // const page = req.query.page || 1
@@ -10,72 +11,72 @@ const getAllCourses = async (req,res)=>{
     // const courses = await Courses_model.find().limit(limit).skip(skip)
     //-------------------------------------------------------------------
     const courses = await Courses_model.find()
-    return res.json({status:"success",data:{courses}})
+    return res.json({status:HTTP_STATUS_TEXT.SUCCESS,data:{courses}})
     }catch(e){
-        return res.status(400).json({status:"error",message:e.message})
+        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
-const getCoursesById = async (req,res)=>{
+const getCourseById = async (req,res,next)=>{
     try{
         const course = await Courses_model.findById(req.params.id)
         if(!course){
-            return res.status(404).json({status:"fail",data:{course,msg:'course not found'}})
+            return next(new AppError('course not found',404,HTTP_STATUS_TEXT.FAIL))
         }
-        res.json({status:"success",data:{course}})
+        res.json({status:HTTP_STATUS_TEXT.SUCCESS,data:{course}})
     }catch(e){
-        return res.status(400).json({status:"error",message:e.message})
+        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
-const addCourse = async (req,res)=>{
+const addCourse = async (req,res,next)=>{
     try{
     const newCourse = new Courses_model(req.body)
     await newCourse.save()
     res.status(201).json(
         {
-            status:"success",
+            status:HTTP_STATUS_TEXT.SUCCESS,
             data:{newCourse}
         }
     )
     }catch(e){
-        return res.status(400).json({status:"error",message:e.message})
+        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
-const deletCourse = async (req,res)=>{
+const deleteCourse = async (req,res,next)=>{
     try{
         const id = req.params.id
 
         const course = await Courses_model.findByIdAndDelete(id)
         if (!course) {
-            return res.status(404).json({status:"fail",data:{course,msg:'course not found'}})
+            return next(new AppError('course not found',404,HTTP_STATUS_TEXT.FAIL))
         }
-        return res.status(200).json({status:"success",data:{course}});
+        return res.status(200).json({status:HTTP_STATUS_TEXT.SUCCESS,data:{course}});
     }catch(e){
-        return res.status(400).json({status:"error",message:e.message})
+        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
 
-const editCourse = async (req,res)=>{
+const editCourse = async (req,res,next)=>{
     try{
         const id = req.params.id
-
         const updatedcourse = await Courses_model.findByIdAndUpdate(id,{...req.body},{returnDocument: "after" ,runValidators: true })
         if (!updatedcourse) {
-            return res.status(404).json({status:"fail",data:{updatedcourse,msg:'course not found'}})
+            return next(new AppError('course not found',404,HTTP_STATUS_TEXT.FAIL))
+
         }
-        return res.json({status:"success",data:{updatedcourse}})
+        return res.json({status:HTTP_STATUS_TEXT.SUCCESS,data:{updatedcourse}})
     }catch(e){
-        return res.status(400).json({status:"error",message:e.message})
+        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
 module.exports={
     getAllCourses,
     addCourse,
-    deletCourse,
+    deleteCourse,
     editCourse,
-    getCoursesById
+    getCourseById
 }

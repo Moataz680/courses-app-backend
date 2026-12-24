@@ -25,28 +25,28 @@ const validateDataOfNewCourse = (req,res,next)=>{
 
 
 const editCourseDataRules = [
-    body('name').isString().withMessage('name must be a string')
-        .optional(),
+    body('name').optional()
+        .isString().withMessage('name must be a string'),
 
-    body('price').custom(value => typeof value === 'number' && value >= 0).withMessage('price must be a number')
-        .optional(),
+    body('price').optional()
+        .custom(value => typeof value === 'number' && value >= 0).withMessage('price must be a number'),
 
-    body('description').isString().withMessage('description must be a string')
-        .optional(),
+    body('description').optional()
+        .isString().withMessage('description must be a string'),
 
-    body('category').isString().withMessage('category must be a string')
-        .optional(),
+    body('category').optional()
+        .isString().withMessage('category must be a string'),
 
     checkExact(undefined,{message:'you can edit only name,price,description and category'})
 ]
 
 const validateDataOfEditedCourse = (req,res,next)=>{
-    if(!req.body || Object.keys(req.body).length == 0){
-        return res.status(400).json({status:"fail",data:errors})
+    if(!req.body || Object.keys(req.body).length === 0){
+        return res.status(400).json({status:"fail",data:{message:'no updates needed'}})
     }
     const errors = validationResult(req)
     if(!errors.isEmpty()){
-        return res.status(400).json(errors.array())
+        return res.status(400).json({status:"fail",data:errors})
     }
     next()
 }

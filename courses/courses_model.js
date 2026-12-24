@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const course_schema = new mongoose.Schema({
-    name: { type: String, required: true, trim: true },
+    name: { type: String, trim: true,required: true},
     price: { type: Number, required: true, min: 0 },
     description: { type: String,required :true, trim: true },
     category: { type: String,required:true, trim: true },
