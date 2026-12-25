@@ -15,6 +15,8 @@ app.use(express.json())
 
 mongoose.connect(process.env.MONGO_URL).then(()=>{
   console.log('mongoDB connected')
+}).catch((e)=>{
+  console.log(e)
 })
 
 app.use('/api/courses' , coursesRouter)

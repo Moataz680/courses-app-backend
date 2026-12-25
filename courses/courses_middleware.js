@@ -1,4 +1,6 @@
-const {body , validationResult, checkExact} = require('express-validator')
+const {body ,param, validationResult, checkExact} = require('express-validator')
+const AppError = require('../utils/App_Error')
+const HTTP_STATUS_TEXT = require('../utils/http_status_text')
 
 const addCourseDataRules = [
     body('name').notEmpty().withMessage('missing adding the name')
@@ -16,12 +18,24 @@ const addCourseDataRules = [
 ]
 
 const validateDataOfNewCourse = (req,res,next)=>{
-    const errors = validationResult(req)
     if(!errors.isEmpty()){
-        return res.status(400).json({status:"fail",data:errors})
+        return next(new AppError(errors,400,HTTP_STATUS_TEXT.FAIL))
     }
     next()
 }
+
+const checkCourseId = [
+    param('id').isMongoId().withMessage('this is not course id'),
+]
+
+const validateCourseId = (req,res,next)=>{
+    const errors = validationResult(req)
+    if(!errors.isEmpty()){
+        return next(new AppError(errors,400,HTTP_STATUS_TEXT.FAIL))
+    }
+    next()
+}
+
 
 
 const editCourseDataRules = [
@@ -36,17 +50,17 @@ const editCourseDataRules = [
 
     body('category').optional()
         .isString().withMessage('category must be a string'),
-
+    
     checkExact(undefined,{message:'you can edit only name,price,description and category'})
 ]
 
 const validateDataOfEditedCourse = (req,res,next)=>{
     if(!req.body || Object.keys(req.body).length === 0){
-        return res.status(400).json({status:"fail",data:{message:'no updates needed'}})
+        return next(new AppError('no updates needed',400,HTTP_STATUS_TEXT.FAIL))
     }
     const errors = validationResult(req)
     if(!errors.isEmpty()){
-        return res.status(400).json({status:"fail",data:errors})
+        return next(new AppError(errors,400,HTTP_STATUS_TEXT.FAIL))
     }
     next()
 }
@@ -56,4 +70,6 @@ module.exports={
     addCourseDataRules,
     validateDataOfEditedCourse,
     editCourseDataRules,
+    validateCourseId,
+    checkCourseId
 }

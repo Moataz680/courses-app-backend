@@ -10,6 +10,8 @@ router.get(
 
 router.get(
     '/:id',
+    coursesMiddleware.checkCourseId,
+    coursesMiddleware.validateCourseId,
     coursesController.getCourseById
 )
 
@@ -22,11 +24,15 @@ router.post(
 
 router.delete(
     '/:id',
+    coursesMiddleware.checkCourseId,
+    coursesMiddleware.validateCourseId,
     coursesController.deleteCourse
 )
 
 router.patch(
     '/:id',
+    coursesMiddleware.checkCourseId,
+    coursesMiddleware.validateCourseId,
     coursesMiddleware.editCourseDataRules,
     coursesMiddleware.validateDataOfEditedCourse,
     coursesController.editCourse

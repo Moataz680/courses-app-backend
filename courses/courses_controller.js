@@ -13,7 +13,7 @@ const getAllCourses = async (req,res,next)=>{
     const courses = await Courses_model.find()
     return res.json({status:HTTP_STATUS_TEXT.SUCCESS,data:{courses}})
     }catch(e){
-        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
+        return next(new AppError(e.message,500,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
@@ -25,7 +25,7 @@ const getCourseById = async (req,res,next)=>{
         }
         res.json({status:HTTP_STATUS_TEXT.SUCCESS,data:{course}})
     }catch(e){
-        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
+        return next(new AppError(e.message,500,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
@@ -40,7 +40,7 @@ const addCourse = async (req,res,next)=>{
         }
     )
     }catch(e){
-        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
+        return next(new AppError(e.message,500,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
@@ -54,7 +54,7 @@ const deleteCourse = async (req,res,next)=>{
         }
         return res.status(200).json({status:HTTP_STATUS_TEXT.SUCCESS,data:{course}});
     }catch(e){
-        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
+        return next(new AppError(e.message,500,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
@@ -69,7 +69,7 @@ const editCourse = async (req,res,next)=>{
         }
         return res.json({status:HTTP_STATUS_TEXT.SUCCESS,data:{updatedcourse}})
     }catch(e){
-        return next(new AppError(e.message,400,HTTP_STATUS_TEXT.ERROR))
+        return next(new AppError(e.message,500,HTTP_STATUS_TEXT.ERROR))
     }
 }
 
