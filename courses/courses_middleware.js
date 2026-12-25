@@ -18,6 +18,7 @@ const addCourseDataRules = [
 ]
 
 const validateDataOfNewCourse = (req,res,next)=>{
+    const errors = validationResult(req)
     if(!errors.isEmpty()){
         return next(new AppError(errors,400,HTTP_STATUS_TEXT.FAIL))
     }

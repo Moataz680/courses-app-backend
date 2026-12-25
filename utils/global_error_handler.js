@@ -2,11 +2,18 @@ const HTTP_STATUS_TEXT = require('./http_status_text')
 
 const global_error_handler = (err,req,res,next)=>{
   if(err.statusText === HTTP_STATUS_TEXT.FAIL){
-    return res.status(err.statusCode||404).json({
-      "status":err.statusText||'fail',
-      "data": {message:err.message||'failed to make this action'}
+    const data = err.message
+    if(typeof data === "string"){
+      return res.status(err.statusCode||400).json({
+        "status":err.statusText||'fail',
+        "data": {message:data}
+      })
+    }else{
+        return res.status(err.statusCode||400).json({
+          "status":err.statusText||'fail',
+          data
+      })
     }
-    )
   }
   if(err.statusText === HTTP_STATUS_TEXT.ERROR){
     return res.status(err.statusCode||500).json({
@@ -14,8 +21,8 @@ const global_error_handler = (err,req,res,next)=>{
       "message": err.message||'internal error'
     })
   }
-  res.status(500).json({
-    "status":HTTP_STATUS_TEXT.ERROR,
+  return res.status(500).json({
+    "status": HTTP_STATUS_TEXT.ERROR,
     "message":'internal error'
   })
 }

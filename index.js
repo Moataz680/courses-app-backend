@@ -13,11 +13,15 @@ app.use(cors())
 
 app.use(express.json())
 
+const startMongo=()=>{
 mongoose.connect(process.env.MONGO_URL).then(()=>{
   console.log('mongoDB connected')
 }).catch((e)=>{
   console.log(e)
+  startMongo()
 })
+}
+startMongo()
 
 app.use('/api/courses' , coursesRouter)
 
