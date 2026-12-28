@@ -5,6 +5,7 @@ const app = express()
 const mongoose = require('mongoose');
 const port = 3000
 const coursesRouter = require('./courses/courses_router');
+const usersRouter = require('./users/users_router');
 const AppError = require('./utils/App_Error');
 const HTTP_STATUS_TEXT = require('./utils/http_status_text')
 const global_error_handler = require('./utils/global_error_handler')
@@ -24,6 +25,7 @@ mongoose.connect(process.env.MONGO_URL).then(()=>{
 startMongo()
 
 app.use('/api/courses' , coursesRouter)
+app.use('/api/users', usersRouter)
 
 
 //middleware for all routes errors
