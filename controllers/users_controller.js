@@ -16,7 +16,7 @@ const createUser = async (req, res, next) => {
         const token = generateToken({id:user._id})
         user.password = undefined
         setTokenCookie(res,token)
-        return res.status(201).json({ status: HTTP_STATUS_TEXT.SUCCESS, data: { user} });
+        return res.status(201).json({ status: HTTP_STATUS_TEXT.SUCCESS, data: { user } });
     } catch (e) {
         return next(new AppError(e.message,500,HTTP_STATUS_TEXT.ERROR));
     }
@@ -47,7 +47,13 @@ const logInUser = async(req,res,next)=>{
 }
 }
 
+const logOutUser = (req,res,next)=>{
+    setTokenCookie(res,null)
+    return res.status(200).json({ status: HTTP_STATUS_TEXT.SUCCESS, data: { message:"user logged out successfuly"}});
+}
+
 module.exports = {
     createUser,
-    logInUser
+    logInUser,
+    logOutUser
 };

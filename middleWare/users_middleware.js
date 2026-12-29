@@ -6,14 +6,14 @@ const users_model = require('../modules/users_model');
 
 const registerUserRules = [
     body('firstName')
+        .trim()
         .notEmpty().withMessage('firstName is required')
-        .isString().withMessage('firstName must be a string')
-        .trim(),
+        .isString().withMessage('firstName must be a string'),
 
     body('lastName')
+        .trim()
         .notEmpty().withMessage('lastName is required')
-        .isString().withMessage('lastName must be a string')
-        .trim(),
+        .isString().withMessage('lastName must be a string'),
 
     body('email')
         .notEmpty().withMessage('email is required')
@@ -31,7 +31,7 @@ const registerUserRules = [
         .notEmpty().withMessage('password is required')
         .isString().withMessage('password must be a string')
         .not().matches(/\s/).withMessage('password must not contain spaces')
-        .isStrongPassword().withMessage('password must be at least 8 characters and include uppercase, lowercase, number, and symbol'),
+        .isStrongPassword().withMessage('password must be at least 8 characters and include uppercase, lowercase, number, and symbol').hide(),
 
     body('phone')
         .optional()
