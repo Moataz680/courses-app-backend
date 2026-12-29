@@ -23,7 +23,7 @@ const global_error_handler = (err,req,res,next)=>{
   }
   return res.status(500).json({
     "status": HTTP_STATUS_TEXT.ERROR,
-    "message":'internal error'
+    "message": err.message
   })
 }
 

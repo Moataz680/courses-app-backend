@@ -2,9 +2,12 @@ const express = require('express')
 const router = express.Router()
 const coursesController = require('../controllers/courses_controller')
 const coursesMiddleware = require('../middleWare/courses_middleware')
+const isUserLogedIn = require('../middleWare/is_user_logged_in')
+
 
 router.get(
     '/',
+    isUserLogedIn,
     coursesController.getAllCourses
 )
 

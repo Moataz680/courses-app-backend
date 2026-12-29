@@ -9,20 +9,20 @@ const usersRouter = require('./routes/users_router');
 const AppError = require('./utils/App_Error');
 const HTTP_STATUS_TEXT = require('./utils/http_status_text')
 const global_error_handler = require('./utils/global_error_handler')
+const cookieParser = require('cookie-parser');
+
 //for browser cor errors
 app.use(cors())
 
 app.use(express.json())
+//to parse the cookie
+app.use(cookieParser())
 
-const startMongo=()=>{
 mongoose.connect(process.env.MONGO_URL).then(()=>{
   console.log('mongoDB connected')
 }).catch((e)=>{
-  console.log(e)
-  startMongo()
+  console.log(e.message)
 })
-}
-startMongo()
 
 app.use('/api/courses' , coursesRouter)
 app.use('/api/users', usersRouter)

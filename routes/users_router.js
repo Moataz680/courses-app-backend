@@ -10,5 +10,11 @@ router.post(
     usersController.createUser
 );
 
+router.post(
+    '/login',
+    usersController.logInUser
+);
+
+
 
 module.exports = router;
