@@ -1,7 +1,7 @@
 const express = require('express')
 const router = express.Router()
-const coursesController = require('./courses_controller')
-const coursesMiddleware = require('./courses_middleware')
+const coursesController = require('../controllers/courses_controller')
+const coursesMiddleware = require('../middleWare/courses_middleware')
 
 router.get(
     '/',

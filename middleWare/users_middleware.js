@@ -2,7 +2,7 @@ const { body, param, validationResult ,checkExact} = require('express-validator'
 const AppError = require('../utils/App_Error');
 const HTTP_STATUS_TEXT = require('../utils/http_status_text');
 const USER_ROLES = require('../utils/user_roles');
-const users_model = require('./users_model');
+const users_model = require('../modules/users_model');
 
 const registerUserRules = [
     body('firstName')

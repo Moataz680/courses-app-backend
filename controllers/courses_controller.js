@@ -1,5 +1,5 @@
 const AppError = require('../utils/App_Error')
-const Courses_model = require('./courses_model')
+const Courses_model = require('../modules/courses_model')
 const HTTP_STATUS_TEXT = require('../utils/http_status_text')
 
 const getAllCourses = async (req,res,next)=>{

@@ -1,6 +1,6 @@
 const AppError = require('../utils/App_Error');
 const HTTP_STATUS_TEXT = require('../utils/http_status_text');
-const UsersModel = require('./users_model');
+const UsersModel = require('../modules/users_model');
 
 
 const createUser = async (req, res, next) => {
